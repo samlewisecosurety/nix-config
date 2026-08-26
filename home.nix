@@ -1,41 +1,41 @@
 { config, pkgs, ... }:
 
-
 {
   home.username = "saml";
+
   home.homeDirectory = "/home/saml";
   home.stateVersion = "24.11";
 
-
   home.packages = with pkgs; [
     # Shell and command-line tools
+
     bat
     btop
     coreutils
     curl
+
     diffutils
+
     eza
     fd
     fzf
     gawk
+
     gnugrep
     gzip
-
     jq
     ripgrep
-    shellcheck
 
+    shellcheck
     tree
     unzip
     wget
     yq
     zip
 
-
     # Git and GitHub
     git
     gh
-
 
     # Cloud and infrastructure
     azure-cli
@@ -43,12 +43,12 @@
     graphviz
 
     # Languages and development
+
     gcc
     gnumake
-    go
 
+    go
     nodejs
-    npm
     ocaml
     opam
     pipx
@@ -56,18 +56,16 @@
     python3Packages.pip
     python3Packages.virtualenv
     rustc
-
     cargo
 
     # Database and data tools
-
     sqlite
     visidata
 
     # Security and remote access
     gnupg
     openssh
-    caCertificates
+    cacert
 
     # Terminal tools
     tmux
@@ -77,20 +75,16 @@
     zoxide
   ];
 
-
   programs.zsh = {
     enable = true;
-
     enableCompletion = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
     shellAliases = {
-      fd = "fd";
       ll = "eza -lah --icons";
       lt = "eza --tree --level=2";
       cat = "bat";
-
       c = "clear";
       vim = "nvim";
       tf = "terraform";
@@ -109,19 +103,20 @@
       eval "$(starship init zsh)"
       eval "$(zoxide init zsh)"
       eval "$(fzf --zsh)"
-    ];
+    '';
   };
 
   programs.starship = {
     enable = true;
 
     settings = {
-      format = "$directory$git_branch$terraform$cmd_duration\\n$character";
-
+      
+      format = "$directory$git_branch$terraform$cmd_duration$line_break$character";
+      
       directory.style = "bold cyan";
 
-
       git_branch = {
+
         format = " on [$symbol$branch]($style)";
         symbol = " ";
         style = "bold purple";
@@ -130,6 +125,7 @@
       terraform = {
         format = " via [$symbol$workspace]($style)";
         symbol = "💠 ";
+
         style = "bold blue";
       };
 
@@ -148,8 +144,13 @@
 
   programs.git = {
     enable = true;
-    userName = "Your Name";
-    userEmail = "you@example.com";
+
+    settings = {
+      user = {
+        name = "samlewisecosurety";
+        email = "slewis@ecosurety.com";
+      };
+    };
   };
 
   programs.tmux = {
@@ -157,14 +158,14 @@
     mouse = true;
 
     extraConfig = ''
+      set -g mouse on
       set -s set-clipboard on
-      set -as terminal-features ',*:clipboard'
-      set -g copy-command 'clip.exe'
+      set -as terminal-features ",*:clipboard"
       set -g history-limit 100000
+      set -g copy-command "clip.exe"
 
-      bind-key -T copy-mode y send-keys -X copy-pipe-and-cancel
-      bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel
-      bind-key p paste-buffer
+      bind-key -n C-S-c copy-mode
+      bind-key -n C-S-v paste-buffer
     '';
   };
 
