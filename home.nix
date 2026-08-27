@@ -78,6 +78,8 @@
     starship
     zoxide
 
+    # Graphical Tools
+    obsidian
 
   ];
 
