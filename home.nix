@@ -78,9 +78,6 @@
     starship
     zoxide
 
-    # Graphical Tools
-    obsidian
-
   ];
 
   programs.zsh = {
