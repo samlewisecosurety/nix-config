@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, ... }:
 
 {
   home.sessionPath = [
@@ -80,11 +80,6 @@
 
 
   ];
-
-  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-             "obsidian"
-  ];
-         
 
   programs.zsh = {
     enable = true;
