@@ -325,9 +325,17 @@
           group = vim.api.nvim_create_augroup("user_lsp_keymaps", { clear = true }),
           callback = function(event)
               local opts = { buffer = event.buf }
+              local function hover_docs()
+                  vim.lsp.buf.hover({ border = "rounded" })
+              end
+              local function signature_help()
+                  vim.lsp.buf.signature_help({ border = "rounded" })
+              end
+
               map("n", "gd", vim.lsp.buf.definition, vim.tbl_extend("force", opts, { desc = "Go to definition" }))
               map("n", "gr", vim.lsp.buf.references, vim.tbl_extend("force", opts, { desc = "Go to references" }))
-              map("n", "K", vim.lsp.buf.hover, vim.tbl_extend("force", opts, { desc = "Hover docs" }))
+              map("n", "<leader>lh", hover_docs, vim.tbl_extend("force", opts, { desc = "Hover documentation" }))
+              map("n", "<leader>ls", signature_help, vim.tbl_extend("force", opts, { desc = "Function signature" }))
               map("n", "<leader>rn", vim.lsp.buf.rename, vim.tbl_extend("force", opts, { desc = "Rename symbol" }))
               map("n", "<leader>ca", vim.lsp.buf.code_action, vim.tbl_extend("force", opts, { desc = "Code action" }))
           end,
