@@ -22,7 +22,7 @@
 
     yq
     zip
-
+    opencode
 
     git
     gh
