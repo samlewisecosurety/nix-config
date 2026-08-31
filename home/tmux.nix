@@ -6,6 +6,13 @@
     mouse = true;
 
     extraConfig = ''
+      set -g base-index 1 
+      setw -g pane-base-index 1
+
+      unbind C-b
+      set -g prefix C-a
+      bind C-a send-prefix
+
       set -g mouse on
       set -s set-clipboard on
       set -as terminal-features ",*:clipboard"
