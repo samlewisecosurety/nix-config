@@ -27,6 +27,7 @@
     wget
     yq
     zip
+    codex.packages.${pkgs.system}.default
 
     # Git and GitHub
     git

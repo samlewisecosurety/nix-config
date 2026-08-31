@@ -33,6 +33,7 @@
 
           modules = [
             ./home.nix
+            codex.packages.${pkgs.system}.default
           ];
         };
     };
