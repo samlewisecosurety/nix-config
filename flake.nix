@@ -9,6 +9,8 @@
 
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
+
+      codex.url = "github:openai/codex";
     };
   };
 
@@ -30,10 +32,12 @@
       homeConfigurations.${username} =
         home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
-
+          
+          extraSpecialArgs = {
+            inherit codex;
+          };
           modules = [
             ./home.nix
-            codex.packages.${pkgs.system}.default
           ];
         };
     };
