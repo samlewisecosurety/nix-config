@@ -9,9 +9,9 @@
 
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
-
-      codex.url = "github:openai/codex";
     };
+
+    codex.url = "github:openai/codex"; 
   };
 
   outputs = { nixpkgs, home-manager, ... }:
