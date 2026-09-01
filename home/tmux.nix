@@ -18,6 +18,7 @@
       set -as terminal-features ",*:clipboard"
       set -g history-limit 100000
       set -g copy-command "clip.exe"
+      set-option -g status-position top
 
       bind-key -n C-S-c copy-mode
       bind-key -n C-S-v paste-buffer
