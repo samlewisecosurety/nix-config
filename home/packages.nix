@@ -34,10 +34,9 @@
     go
     nodejs
 
-    ocaml
-    opam
     pipx
     python3
+    uv
 
     python3Packages.pip
     python3Packages.virtualenv
