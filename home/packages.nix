@@ -19,6 +19,7 @@
     tree
     unzip
     wget
+    perf
 
     yq
     zip
