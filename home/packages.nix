@@ -34,6 +34,10 @@
     gnumake
     go
     nodejs
+    pnpm
+    typescript
+    eslint
+    prettier
 
     pipx
     python3

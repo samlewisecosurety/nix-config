@@ -75,7 +75,7 @@
               },
               config = function()
                   local capabilities = require("cmp_nvim_lsp").default_capabilities()
-                  local servers = { "pyright", "gopls", "rust_analyzer" }
+                  local servers = { "pyright", "gopls", "rust_analyzer", "ts_ls", "eslint" }
 
                   for _, server in ipairs(servers) do
                       vim.lsp.config(server, { capabilities = capabilities })
