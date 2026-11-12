@@ -1,4 +1,4 @@
-{ pkgs,... }:
+{ pkgs, ... }:
 
 {
   home.packages = with pkgs; [
@@ -19,8 +19,6 @@
     tree
     unzip
     wget
-    perf
-
     yq
     zip
     opencode
@@ -40,11 +38,12 @@
     prettier
 
     pipx
-    python3
+    (python3.withPackages (pythonPackages: with pythonPackages; [
+      pip
+      virtualenv
+    ]))
     uv
 
-    python3Packages.pip
-    python3Packages.virtualenv
     rustc
     cargo
     sqlite
@@ -57,5 +56,5 @@
     zsh-autosuggestions
     starship
     zoxide
-  ];
+  ] ++ lib.optional (!stdenv.hostPlatform.isDarwin) perf;
 }

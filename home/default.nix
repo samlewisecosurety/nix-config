@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -14,7 +14,7 @@
   ];
 
   home.username = "saml";
-  home.homeDirectory = "/home/saml";
+  home.homeDirectory = if pkgs.stdenv.hostPlatform.isDarwin then "/Users/saml" else "/home/saml";
   home.stateVersion = "24.11";
 
   programs.home-manager.enable = true;

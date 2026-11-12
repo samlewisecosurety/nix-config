@@ -1,5 +1,5 @@
 {
-  description = "WSL Ubuntu Home Manager configuration";
+  description = "Cross-platform Home Manager configuration";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -16,31 +16,34 @@
 
   outputs = inputs@{ nixpkgs, home-manager, ... }:
     let
-      system = "x86_64-linux";
       username = "saml";
 
-      pkgs = import nixpkgs {
+      mkHome = system:
+        let
+          pkgs = import nixpkgs {
+            inherit system;
 
-        inherit system;
-
-        config.allowUnfreePredicate = pkg:
-          builtins.elem (nixpkgs.lib.getName pkg) [
-            "terraform"
-          ];
-      };
-    in {
-      homeConfigurations.${username} =
+            config.allowUnfreePredicate = pkg:
+              builtins.elem (nixpkgs.lib.getName pkg) [
+                "terraform"
+              ];
+          };
+        in
         home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
-
-          #extraSpecialArgs = {
-
-            #codex = inputs.codex;
-          #};
 
           modules = [
             ./home.nix
           ];
         };
+    in {
+      homeConfigurations = {
+        # Preserve the original Linux entry point.
+        "${username}" = mkHome "x86_64-linux";
+        "${username}-x86_64-linux" = mkHome "x86_64-linux";
+        "${username}-aarch64-linux" = mkHome "aarch64-linux";
+        "${username}-aarch64-darwin" = mkHome "aarch64-darwin";
+        "${username}-x86_64-darwin" = mkHome "x86_64-darwin";
+      };
     };
 }
