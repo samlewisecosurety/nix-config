@@ -56,5 +56,6 @@
     zsh-autosuggestions
     starship
     zoxide
+    vscode
   ] ++ lib.optional stdenv.hostPlatform.isLinux perf;
 }
