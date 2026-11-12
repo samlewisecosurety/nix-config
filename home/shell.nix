@@ -30,8 +30,6 @@
       export PATH="$HOME/.nix-profile/bin:$PATH"
       
 
-      eval "$(starship init zsh)"
-      eval "$(zoxide init zsh)"
       eval "$(fzf --zsh)"
     '';
   };
@@ -71,4 +69,6 @@
       };
     };
   };
+
+  programs.zoxide.enable = true;
 }

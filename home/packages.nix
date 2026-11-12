@@ -56,5 +56,5 @@
     zsh-autosuggestions
     starship
     zoxide
-  ] ++ lib.optional (!stdenv.hostPlatform.isDarwin) perf;
+  ] ++ lib.optional stdenv.hostPlatform.isLinux perf;
 }

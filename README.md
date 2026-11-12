@@ -1,10 +1,45 @@
-Commands to run this on Linux:
+# Home Manager configuration
 
-```bash
-cd ~/nix-config
-home-manager switch --flake ".#saml"
-exec zsh
+The `saml` configuration targets x86_64 WSL Linux (`/home/saml`); `slewis`
+targets Apple Silicon macOS (`/Users/slewis`). The existing Git identity is
+shared by both configurations. Nix flakes must be enabled.
+
+## First activation on macOS
+
+From this repository, build first without changing any dotfiles:
+
+```sh
+nix build .#homeConfigurations.slewis.activationPackage --no-link
 ```
 
-On Apple Silicon macOS, use `.#saml-aarch64-darwin`. On Intel macOS, use
-`.#saml-x86_64-darwin`.
+Inspect any existing dotfiles that Home Manager would manage, including
+`~/.config/nvim/init.lua`, `.zshrc`, and `.gitconfig`. Home Manager normally
+stops on conflicting files; do not remove or overwrite them without reviewing
+and backing them up. Once ready and approved, bootstrap using the Home Manager
+version pinned by this flake:
+
+```sh
+nix run --inputs-from . home-manager -- switch --flake .#slewis
+```
+
+Home Manager installs and configures Zsh but does not change the account's login
+shell. Start it with `exec zsh`, or configure the login shell separately if
+desired. Ensure Nix's profile initialization is enabled in the login environment.
+
+## Subsequent updates
+
+After changing this repository, run the appropriate command:
+
+```sh
+home-manager switch --flake .#saml    # WSL x86_64
+home-manager switch --flake .#slewis  # Apple Silicon macOS
+```
+
+These use the existing lock file; `nix flake update` updates the pinned inputs
+only when desired. A build for the other operating system generally requires a
+native or remote builder for that system.
+
+On WSL, tmux clipboard copying requires Windows interoperability and `clip.exe`
+on PATH. On macOS it uses `pbcopy`. Neovim downloads plugins and Mason tools at
+runtime, so they require network access and are not pinned by the flake; its
+debugger adapters and `rustfmt` may require additional installation.

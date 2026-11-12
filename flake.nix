@@ -10,15 +10,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    #codex.url = "github:openai/codex";
   };
 
-
-  outputs = inputs@{ nixpkgs, home-manager, ... }:
+  outputs = { nixpkgs, home-manager, ... }:
     let
-      username = "saml";
-
-      mkHome = system:
+      mkHome = { system, username, homeDirectory }:
         let
           pkgs = import nixpkgs {
             inherit system;
@@ -34,16 +30,21 @@
 
           modules = [
             ./home.nix
+            { home = { inherit username homeDirectory; }; }
           ];
         };
     in {
       homeConfigurations = {
-        # Preserve the original Linux entry point.
-        "${username}" = mkHome "x86_64-linux";
-        "${username}-x86_64-linux" = mkHome "x86_64-linux";
-        "${username}-aarch64-linux" = mkHome "aarch64-linux";
-        "${username}-aarch64-darwin" = mkHome "aarch64-darwin";
-        "${username}-x86_64-darwin" = mkHome "x86_64-darwin";
+        saml = mkHome {
+          system = "x86_64-linux";
+          username = "saml";
+          homeDirectory = "/home/saml";
+        };
+        slewis = mkHome {
+          system = "aarch64-darwin";
+          username = "slewis";
+          homeDirectory = "/Users/slewis";
+        };
       };
     };
 }

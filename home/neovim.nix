@@ -10,10 +10,8 @@
     withRuby = false;
   };
 
-  # Keep the editor configuration reproducible with the rest of Home Manager.
-  # `force` lets Home Manager take ownership of the existing init.lua file.
+  # Manage the editor configuration with the rest of Home Manager.
   xdg.configFile."nvim/init.lua" = {
-    force = true;
     text = ''
       -- Options
       vim.opt.number = true
