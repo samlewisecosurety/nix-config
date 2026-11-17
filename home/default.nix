@@ -7,6 +7,7 @@
     ./git.nix
     ./tmux.nix
     ./neovim.nix
+    ./darwin-desktop.nix
   ];
 
   home.sessionPath = [

@@ -26,6 +26,13 @@ Home Manager installs and configures Zsh but does not change the account's login
 shell. Start it with `exec zsh`, or configure the login shell separately if
 desired. Ensure Nix's profile initialization is enabled in the login environment.
 
+The macOS profile also starts yabai and skhd and manages Ghostty. After its first
+activation, grant Accessibility permission to both yabai and skhd in System
+Settings > Privacy & Security > Accessibility, then restart the services with
+`launchctl kickstart -k gui/$(id -u)/org.nix-community.home.yabai` and
+`launchctl kickstart -k gui/$(id -u)/org.nix-community.home.skhd`. This configuration does
+not install yabai's privileged scripting addition.
+
 ## Subsequent updates
 
 After changing this repository, run the appropriate command:
