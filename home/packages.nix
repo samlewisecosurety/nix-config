@@ -25,7 +25,9 @@
 
     git
     gh
-    azure-cli
+    (azure-cli.withExtensions [
+      azure-cli.extensions.log-analytics
+    ])
     terraform
     graphviz
     gcc
@@ -57,5 +59,7 @@
     starship
     zoxide
     vscode
-  ] ++ lib.optional stdenv.hostPlatform.isLinux perf;
+  ]
+  ++ lib.optional stdenv.hostPlatform.isLinux perf
+  ++ lib.optional stdenv.hostPlatform.isDarwin colima;
 }
