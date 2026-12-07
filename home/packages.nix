@@ -29,6 +29,7 @@
       azure-cli.extensions.log-analytics
     ])
     terraform
+    snowflake-cli
     graphviz
     gcc
     gnumake
