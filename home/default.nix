@@ -5,6 +5,7 @@
     ./packages.nix
     ./shell.nix
     ./git.nix
+    ./github-review.nix
     ./tmux.nix
     ./neovim.nix
     ./darwin-desktop.nix

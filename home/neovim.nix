@@ -208,6 +208,18 @@
               end,
           },
 
+          -- GitHub reviews and local diff inspection
+          {
+              "pwntester/octo.nvim",
+              dependencies = {
+                  "nvim-lua/plenary.nvim",
+                  "nvim-telescope/telescope.nvim",
+                  "nvim-tree/nvim-web-devicons",
+              },
+              opts = {},
+          },
+          { "sindrets/diffview.nvim" },
+
           -- Autopairs
           {
               "windwp/nvim-autopairs",
