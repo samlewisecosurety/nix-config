@@ -24,6 +24,24 @@
                 "terraform"
                 "vscode"
               ];
+
+            overlays = [
+              (final: prev: {
+                python3Packages = prev.python3Packages.overrideScope (_: pythonPrev: {
+                  # Upstream tests are incompatible with this Python 3.14 package set.
+                  snowflake-connector-python = pythonPrev.snowflake-connector-python.overridePythonAttrs (_: {
+                    doCheck = false;
+                    dontCheckRuntimeDeps = true;
+                  });
+                });
+
+                snowflake-cli = (prev.snowflake-cli.override {
+                  python3Packages = final.python3Packages;
+                }).overridePythonAttrs (_: {
+                  doCheck = false;
+                });
+              })
+            ];
           };
         in
         home-manager.lib.homeManagerConfiguration {
