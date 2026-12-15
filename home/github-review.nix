@@ -43,6 +43,8 @@ in
 {
   home.packages = [ pkgs.gh-dash review reviewCount ];
 
+  xdg.dataFile."gh/extensions/gh-dash/gh-dash".source = "${pkgs.gh-dash}/bin/gh-dash";
+
   xdg.configFile."gh-dash/config.yml".text = ''
     prSections:
       - title: Review requests
