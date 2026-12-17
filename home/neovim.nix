@@ -306,7 +306,7 @@
       -- Keymaps
       local map = vim.keymap.set
 
-      map("n", "<leader>fe", "<cmd>Neotree toggle<cr>", { desc = "Toggle file tree" })
+      map("n", "<leader>fe", "<cmd>Neotree toggle current<cr>", { desc = "Toggle file tree" })
 
       -- Telescope
       map("n", "<leader>ff", function()
